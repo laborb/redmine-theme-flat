@@ -2295,6 +2295,10 @@ input[type=reset]:disabled {
   line-height: 28px;
 }
 
+.helpdesk-split-menu button, .helpdesk-split-menu button:hover, .helpdesk-split-menu button:focus, .helpdesk-split-menu button:active {
+  color: #484848;
+}
+
 #checklist-menu {
   width: auto;
   min-width: 150px;

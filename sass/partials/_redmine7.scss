@@ -242,6 +242,17 @@ input[type="reset"]:disabled {
   line-height: 28px;
 }
 
+// Helpdesk: Auswahlmenü am Senden-Button. Das Theme färbt jeden button weiß auf Blau, das Plugin
+// nimmt im Menü nur den Hintergrund weg (weiße Schrift auf Weiß).
+.helpdesk-split-menu button {
+  &,
+  &:hover,
+  &:focus,
+  &:active {
+    color: $gray-text;
+  }
+}
+
 // Checklisten: Das Plugin setzt das Menü am Plus-Button links an. Im festen Bearbeiten-Fenster
 // läuft es dann rechts hinaus (Scrollbalken, abgeschnitten). Rechtsbündig am Button öffnen,
 // Breite nach Inhalt statt fester 150px.
