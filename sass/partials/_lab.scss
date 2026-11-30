@@ -1,0 +1,134 @@
+// Kleine Verbesserungen ohne Bezug zu einer Redmine-Version
+
+// Ticketlisten: Tickets, die mir zugewiesen sind, kräftig hervorheben. Der Kern setzt dafür und für
+// meine Gruppen nur fett, beides sah gleich aus.
+.issues tbody {
+  tr.issue.assigned-to-me td.assigned_to a {
+    background-color: $color-primary;
+    box-shadow: 0 0 0 2px rgba($color-primary, 0.25);
+    font-weight: bold;
+
+    &:hover {
+      background-color: $gray-text;
+    }
+  }
+
+  tr.issue.assigned-to-my-group td.assigned_to {
+    font-weight: normal;
+  }
+}
+
+// Vorschaubilder an Kommentaren und Anhängen: Karte mit Rahmen und Schatten, damit sie sich
+// vom Hintergrund absetzen
+div.thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+// Kern: div.thumbnail > a > img, redmine_lightbox: div.thumbnails > a > img
+div.thumbnails > a,
+div.thumbnail {
+  background: $white;
+  border: 1px solid #d5d8dc;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin: 0;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    border-color: $color-primary;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  }
+
+  display: block;
+
+  > a {
+    display: block;
+  }
+
+  img {
+    display: block;
+    margin: 0;
+  }
+}
+
+// Lightbox (redmine_lightbox mit GLightbox): ruhiger Hintergrund, kurze Überblendung statt Zoom,
+// runde Schaltflächen statt der blauen Theme-Buttons, keine Vorschaubilder-Leiste (nur Dateiname).
+// Doppelte Klasse, weil das Plugin-CSS nach dem Theme lädt.
+.glightbox-container.glightbox-clean {
+  .goverlay {
+    backdrop-filter: blur(6px);
+    background: rgba(18, 20, 23, 0.9);
+  }
+
+  .gzoomIn,
+  .gfadeIn {
+    animation: gfadeIn 0.18s ease;
+  }
+
+  .gzoomOut,
+  .gfadeOut {
+    animation: gfadeOut 0.18s ease;
+  }
+
+  .gslide-image img {
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .gbtn {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    height: 44px;
+    justify-content: center;
+    padding: 0;
+    transition: background-color 0.2s, opacity 0.2s;
+    width: 44px;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    svg {
+      height: auto;
+      width: 16px;
+    }
+  }
+
+  .gclose {
+    right: 16px;
+    top: 16px;
+  }
+
+  .rl-thumbs {
+    background: transparent;
+    border-top: 0;
+  }
+
+  .rl-thumbs-caption {
+    border-bottom: 0;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .rl-thumbs-scroll,
+  .rl-thumbs-toggle {
+    display: none;
+  }
+}
+
+// Platz unten nur noch für den Dateinamen statt für die Leiste (doppelte Klasse wie oben)
+body.rl-lightbox-thumbs .glightbox-container.glightbox-clean {
+  padding-bottom: 32px;
+
+  .gslide-image img {
+    max-height: calc(100vh - 48px) !important;
+  }
+
+  .ginlined-content iframe {
+    height: calc(100vh - 48px) !important;
+  }
+}
